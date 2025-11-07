@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>online Gaming Platform | Signup & Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+      width: 340px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #1dded5;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: none;
+      border-radius: 5px;
+      background: #222;
+      color: #fff;
+      outline: none;
+    }
+
+    input[type="submit"] {
+      margin-top: 15px;
+      width: 100%;
+      background: #00ffff;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    input[type="submit"]:hover {
+      background: #00cccc;
+    }
+
+    .switch {
+      margin-top: 15px;
+      color: #aaa;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .phone-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .phone-group select {
+      width: 35%;
+    }
+
+    .phone-group input {
+      width: 65%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="signupBox">
+    <h2>Sign Up</h2>
+
+    <form id="signupForm" onsubmit="return validateSignup()">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name">
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" placeholder="example@mail.com">
+
+      <label for="phone">Phone Number:</label>
+      <div class="phone-group">
+        <select id="countryCode" name="countryCode">
+          <option value="+91">🇮🇳 +91 (India)</option>
+          <option value="+1">🇺🇸 +1 (USA)</option>
+          <option value="+44">🇬🇧 +44 (UK)</option>
+          <option value="+61">🇦🇺 +61 (Australia)</option>
+          <option value="+81">🇯🇵 +81 (Japan)</option>
+        </select>
+        <input type="text" id="phone" name="phone" placeholder="1234567890">
+      </div>
+
+      <label for="gender">Gender:</label>
+      <select id="gender" name="gender">
+        <option value="">--Select--</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" placeholder="Create a username">
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" placeholder="Must include number & special char">
+
+      <label for="confirm">Confirm Password:</label>
+      <input type="password" id="confirm" name="confirm" placeholder="Re-enter password">
+
+      <input type="submit" value="Sign Up">
+    </form>
+
+    <p class="switch" onclick="showLogin()">Already have an account? Login</p>
+  </div>
+
+  <div class="container hidden" id="loginBox">
+    <h2>Login</h2>
+
+    <form id="loginForm" onsubmit="return validateLogin()">
+      <label for="loginUser">Username:</label>
+      <input type="text" id="loginUser" name="loginUser" placeholder="Enter username">
+
+      <label for="loginPass">Password:</label>
+      <input type="password" id="loginPass" name="loginPass" placeholder="Enter password">
+
+      <input type="submit" value="Login">
+    </form>
+
+    <p class="switch" onclick="showSignup()">Don’t have an account? Sign Up</p>
+  </div>
+
+  <script>
+  function showLogin() {
+    document.getElementById("signupBox").classList.add("hidden");
+    document.getElementById("loginBox").classList.remove("hidden");
+  }
+
+  function showSignup() {
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("signupBox").classList.remove("hidden");
+  }
+
+  function validateSignup() {
+    var name = document.getElementById("name").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var phone = document.getElementById("phone").value.trim();
+    var gender = document.getElementById("gender").value;
+    var username = document.getElementById("username").value.trim();
+    var password = document.getElementById("password").value.trim();
+    var confirm = document.getElementById("confirm").value.trim();
+
+    if (name === "" || /\d/.test(name)) {
+      alert("Name cannot be empty or contain numbers!");
+      return false;
+    }
+
+    if (email === "" || !email.includes("@") || !email.includes(".")) {
+      alert("Please enter a valid email address (e.g., example@mail.com).");
+      return false;
+    }
+
+    if (phone === "" || /[a-zA-Z]/.test(phone) || phone.length < 9) {
+      alert("Please enter a valid phone number (digits only, min 9).");
+      return false;
+    }
+
+    if (gender === "") {
+      alert("Please select your gender.");
+      return false;
+    }
+
+    if (username === "") {
+      alert("Please enter a username.");
+      return false;
+    }
+
+    if (password === "") {
+      alert("Please enter a password.");
+      return false;
+    }
+
+    if (!/[0-9]/.test(password)) {
+      alert("Password must include at least one number.");
+      return false;
+    }
+
+    if (!/[!@#$%^&*(),.?\":{}|<>]/.test(password)) {
+      alert("Password must include at least one special character.");
+      return false;
+    }
+
+    if (password.length < 2) {
+      alert("Password must be at least 2 characters long.");
+      return false;
+    }
+
+    if (password !== confirm) {
+      alert("Passwords do not match!");
+      return false;
+    }
+
+  
+    alert("Signup successful! Please login to continue.");
+    showLogin();
+    return false;
+  }
+
+  function validateLogin() {
+    var user = document.getElementById("loginUser").value.trim();
+    var pass = document.getElementById("loginPass").value.trim();
+
+    if (user === "" || pass === "") {
+      alert("Please enter both username and password.");
+      return false;
+    }
+
+    alert("Login Successful! Redirecting to your Game Portal...");
+    window.location.href = "index.html";
+    return false;
+  }
+</script>
+
+</body>
+</html>

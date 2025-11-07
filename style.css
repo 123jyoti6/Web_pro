@@ -1,0 +1,198 @@
+/* General Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #121212;
+    color: #e0e0e0;
+    scroll-behavior: smooth;
+}
+
+/* Header */
+header {
+    background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+header h1 { margin: 0; }
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+nav ul li a {
+    color: #00fff7;
+    text-decoration: none;
+    font-weight: bold;
+}
+nav ul li a:hover {
+    color: #00ff99;
+}
+#logoutBtn {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#logoutBtn:hover {
+    background-color: #d32f2f;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    background: linear-gradient(135deg, #1f4037, #99f2c8);
+    padding: 60px 20px;
+    color: white;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.6);
+}
+.hero button {
+    padding: 12px 24px;
+    font-size: 18px;
+    background-color: #00bcd4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #00bcd4;
+    transition: all 0.3s ease;
+}
+.hero button:hover {
+    background-color: #008ba3;
+    box-shadow: 0 0 20px #00bcd4;
+}
+
+/* Game Gallery */
+.game-gallery {
+    padding: 40px 20px;
+    background-color: #1e1e1e;
+}
+.games {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.game-card {
+    background-color: #222;
+    padding: 10px;
+    border-radius: 8px;
+    width: 200px;
+    box-shadow: 0 0 5px #00ff99;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px #00ff99;
+}
+.game-card img { width: 100%; border-radius: 5px; }
+
+/* Quiz Section */
+.quiz {
+    padding: 40px 20px;
+    background-color: #2a2a2a;
+}
+.quiz button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #00bcd4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.quiz button:hover {
+    background-color: #008ba3;
+}
+
+/* Rock-Paper-Scissors Section */
+.rps-game {
+    padding: 40px 20px;
+    background-color: #1e1e1e;
+    text-align: center;
+}
+.rps-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+.rps-buttons button {
+    padding: 12px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #00bcd4;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px #00bcd4;
+}
+.rps-buttons button:hover {
+    background-color: #008ba3;
+    transform: scale(1.1);
+}
+#rpsResult {
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 10px;
+    color: #00ff99;
+}
+#rpsScore {
+    font-weight: bold;
+    font-size: 20px;
+    color: #d32f2f;
+    margin-top: 10px;
+}
+#rpsResetBtn {
+    padding: 10px 20px;
+    margin-top: 15px;
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#rpsResetBtn:hover {
+    background-color: #d32f2f;
+}
+
+/* About Section */
+.about {
+    padding: 40px 20px;
+    background-color: #2a2a2a;
+    text-align: center;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    .games {
+        flex-direction: column;
+        align-items: center;
+    }
+    .rps-buttons button, .quiz button, .hero button {
+        width: 80%;
+        margin: 8px auto;
+    }
+}

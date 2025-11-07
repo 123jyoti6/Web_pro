@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Game Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Online Game Portal</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#games">Games</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#rps">Rock-Paper-Scissors</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+        <button id="logoutBtn">Logout</button>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h2>Welcome to the  Game Portal</h2>
+        <p>Play, Learn, and Challenge Yourself!</p>
+    </section>
+
+    <!-- Game Gallery Section -->
+    <section id="games" class="game-gallery">
+        <h2>Game Gallery</h2>
+        <div class="filter">
+            <label for="genre">Filter by Genre:</label>
+            <select id="genre">
+                <option value="all">All</option>
+                <option value="action">Action</option>
+                <option value="adventure">Adventure</option>
+                <option value="puzzle">Puzzle</option>
+            </select>
+        </div>
+        <div id="gameContainer" class="games"></div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="quiz">
+        <h2>Game Quiz</h2>
+        <div id="quizContainer"></div>
+        <button id="submitQuiz">Submit Quiz</button>
+        <p id="quizScore"></p>
+    </section>
+
+    <!-- Rock-Paper-Scissors Section -->
+    <section id="rps" class="rps-game">
+        <h2>Rock – Paper – Scissors</h2>
+        <p>Choose your move and try to beat the computer!</p>
+        <div class="rps-buttons">
+            <button class="rpsBtn" data-move="Rock">✊ Rock</button>
+            <button class="rpsBtn" data-move="Paper">✋ Paper</button>
+            <button class="rpsBtn" data-move="Scissors">✌️ Scissors</button>
+        </div>
+        <p>Computer chose: <span id="computerMove">?</span></p>
+        <p>Result: <span id="rpsResult">Make your move!</span></p>
+        <p>Score: <span id="rpsScore">0</span></p>
+        <button id="rpsResetBtn">Reset Score</button>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <p>This portal is created by Ansh Deep and Jyoti Thakur  to showcase games, quizzes, and interactive content.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; <span id="year"></span> Ultimate Game Portal. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+</html>
